@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad – DishRoulette</title>
+  <meta name="description" content="Política de Privacidad de DishRoulette. Conoce cómo recopilamos, usamos y protegemos tu información personal." />
+  <meta name="theme-color" content="#E85235" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:        #E85235;
+      --red-dark:   #C73E25;
+      --orange:     #F2A541;
+      --green:      #2F9E67;
+      --cream:      #FFF8F1;
+      --cream-mid:  #FEF0E3;
+      --text-dark:  #1A0F0A;
+      --text-mid:   #4A3728;
+      --text-muted: #8C7066;
+      --white:      #FFFFFF;
+      --shadow-sm:  0 2px 12px rgba(232,82,53,.12);
+      --shadow-md:  0 8px 32px rgba(232,82,53,.18);
+      --radius-sm:  12px;
+      --radius-md:  20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    a { color: var(--red); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--red-dark); }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      background: rgba(255,248,241,0.90);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232,82,53,.10);
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar-brand { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 800; text-decoration: none; color: var(--text-dark); }
+    .brand-roulette { color: var(--red); }
+    .navbar-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .btn-nav {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 22px; background: var(--red); color: var(--white);
+      border-radius: var(--radius-sm); font-weight: 700; font-size: .9rem;
+      transition: background .2s, transform .15s; box-shadow: 0 4px 14px rgba(232,82,53,.35);
+    }
+    .btn-nav:hover { background: var(--red-dark); transform: translateY(-1px); color: var(--white); }
+
+    /* ===== HERO HEADER ===== */
+    .page-hero {
+      padding: 120px 5% 60px;
+      background: linear-gradient(135deg, #1A0F0A 0%, #2D1810 60%, #1A0F0A 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,82,53,.12) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .page-hero-tag {
+      display: inline-block; background: rgba(255,255,255,.08); color: var(--orange);
+      border-radius: 100px; padding: 5px 16px;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px;
+    }
+    .page-hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--white); margin-bottom: 14px; }
+    .page-hero-desc { font-size: 1.05rem; color: rgba(255,255,255,.65); max-width: 560px; margin: 0 auto 24px; line-height: 1.7; }
+    .page-hero-meta { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .meta-item { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: rgba(255,255,255,.55); }
+
+    /* ===== LAYOUT ===== */
+    .content-wrapper {
+      max-width: 860px; margin: 0 auto;
+      padding: 60px 5% 80px;
+    }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: var(--white); border-radius: var(--radius-md); padding: 32px;
+      border: 1px solid rgba(232,82,53,.10); margin-bottom: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+    .toc-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .toc-list li { display: flex; align-items: center; gap: 8px; }
+    .toc-list a { font-size: .92rem; color: var(--text-mid); font-weight: 500; transition: color .2s; }
+    .toc-list a:hover { color: var(--red); }
+    .toc-num { width: 22px; height: 22px; border-radius: 6px; background: rgba(232,82,53,.10); color: var(--red); font-size: .72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ===== SECTIONS ===== */
+    .policy-section {
+      margin-bottom: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(232,82,53,.08);
+    }
+    .policy-section:last-of-type { border-bottom: none; }
+    .section-header-inline { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .section-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .icon-red    { background: rgba(232,82,53,.10); }
+    .icon-orange { background: rgba(242,165,65,.10); }
+    .icon-green  { background: rgba(47,158,103,.10); }
+    .icon-blue   { background: rgba(59,130,246,.10); }
+    .icon-purple { background: rgba(139,92,246,.10); }
+    .icon-pink   { background: rgba(236,72,153,.10); }
+    .icon-teal   { background: rgba(20,184,166,.10); }
+    .icon-yellow { background: rgba(234,179,8,.10);  }
+    .section-num { font-size: .75rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .section-title-text { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); }
+
+    .policy-section p { font-size: .97rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 14px; }
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list { list-style: none; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .policy-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: .97rem; color: var(--text-mid); line-height: 1.65;
+    }
+    .policy-list li::before { content: '•'; color: var(--red); font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+
+    .highlight-box {
+      background: rgba(232,82,53,.06); border-left: 4px solid var(--red);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px; margin: 18px 0; font-size: .95rem; color: var(--text-mid); line-height: 1.7;
+    }
+    .highlight-box strong { color: var(--text-dark); }
+
+    .green-box {
+      background: rgba(47,158,103,.06); border-left: 4px solid var(--green);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px; margin: 18px 0; font-size: .95rem; color: var(--text-mid); line-height: 1.7;
+    }
+
+    .data-table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    .data-table th { background: rgba(232,82,53,.08); color: var(--text-dark); font-weight: 700; font-size: .88rem; padding: 12px 16px; text-align: left; border-bottom: 2px solid rgba(232,82,53,.15); }
+    .data-table td { padding: 12px 16px; border-bottom: 1px solid rgba(0,0,0,.06); font-size: .9rem; color: var(--text-mid); vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(232,82,53,.03); }
+
+    .rights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 18px 0; }
+    .right-card {
+      background: var(--white); border-radius: var(--radius-sm); padding: 20px;
+      border: 1px solid rgba(232,82,53,.08); display: flex; gap: 12px; align-items: flex-start;
+    }
+    .right-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .right-title { font-size: .9rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .right-desc  { font-size: .83rem; color: var(--text-muted); line-height: 1.55; }
+
+    /* ===== CONTACT CARD ===== */
+    .contact-card {
+      background: linear-gradient(135deg, var(--red) 0%, #C73E25 100%);
+      border-radius: var(--radius-md); padding: 36px 40px; text-align: center; margin-top: 48px;
+    }
+    .contact-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .contact-card p  { font-size: .95rem; color: rgba(255,255,255,.8); margin-bottom: 20px; }
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; background: var(--white); color: var(--red);
+      border-radius: var(--radius-sm); font-weight: 700; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); color: var(--red-dark); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--text-dark); color: rgba(255,255,255,.7); padding: 40px 5%; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-bottom p { font-size: .85rem; }
+    .footer-brand-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .footer-brand-name .acc { color: var(--red); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: .85rem; color: rgba(255,255,255,.5); transition: color .2s; text-decoration: none; }
+    .footer-legal a:hover { color: var(--orange); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--red); color: var(--white); font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-md); cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .3s, transform .3s;
+      border: none;
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); }
+
+    @media (max-width: 768px) {
+      .rights-grid { grid-template-columns: 1fr; }
+      .data-table { font-size: .82rem; }
+      .contact-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-icon" aria-hidden="true">🍽️</div>
+      Dish<span class="brand-roulette">Roulette</span>
+    </a>
+    <a href="index.html#download" class="btn-nav">🎲 Descargar gratis</a>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <header class="page-hero" aria-labelledby="page-title">
+    <div class="page-hero-tag">Información Legal</div>
+    <h1 class="page-hero-title" id="page-title">🔒 Política de Privacidad</h1>
+    <p class="page-hero-desc">Tu privacidad es importante para nosotros. Lee cómo recopilamos, usamos y protegemos tu información personal en DishRoulette.</p>
+    <div class="page-hero-meta">
+      <span class="meta-item">📅 Última actualización: 16 de julio de 2025</span>
+      <span class="meta-item">📋 Versión 1.0</span>
+      <span class="meta-item">🇲🇽 Aplica en México y LATAM</span>
+    </div>
+  </header>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="content-wrapper" id="main-content">
+
+    <!-- INTRODUCCIÓN -->
+    <div class="highlight-box">
+      <strong>Resumen rápido:</strong> DishRoulette recopila únicamente la información necesaria para brindarte la mejor experiencia gastronómica. Nunca vendemos tus datos personales a terceros. Puedes solicitar la eliminación de tu cuenta y datos en cualquier momento.
+    </div>
+
+    <!-- TOC -->
+    <nav class="toc" aria-label="Tabla de contenidos">
+      <div class="toc-title">📋 Contenido</div>
+      <ol class="toc-list">
+        <li><span class="toc-num">1</span><a href="#section-1">¿Quiénes somos?</a></li>
+        <li><span class="toc-num">2</span><a href="#section-2">Información que recopilamos</a></li>
+        <li><span class="toc-num">3</span><a href="#section-3">Cómo usamos tu información</a></li>
+        <li><span class="toc-num">4</span><a href="#section-4">Compartir información con terceros</a></li>
+        <li><span class="toc-num">5</span><a href="#section-5">Almacenamiento y seguridad</a></li>
+        <li><span class="toc-num">6</span><a href="#section-6">Cookies y tecnologías similares</a></li>
+        <li><span class="toc-num">7</span><a href="#section-7">Tus derechos (ARCO)</a></li>
+        <li><span class="toc-num">8</span><a href="#section-8">Menores de edad</a></li>
+        <li><span class="toc-num">9</span><a href="#section-9">Cambios a esta política</a></li>
+        <li><span class="toc-num">10</span><a href="#section-10">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="policy-section" id="section-1">
+      <div class="section-header-inline">
+        <div class="section-icon icon-red">🏢</div>
+        <div>
+          <div class="section-num">Sección 1</div>
+          <h2 class="section-title-text">¿Quiénes somos?</h2>
+        </div>
+      </div>
+      <p>DishRoulette es una aplicación móvil de recetas y comunidad gastronómica desarrollada y operada por el equipo de <strong>DishRoulette</strong>. Somos el responsable del tratamiento de tus datos personales.</p>
+      <p>Esta Política de Privacidad aplica a todos los servicios ofrecidos a través de nuestra aplicación móvil disponible en Google Play Store y Apple App Store, así como a cualquier sitio web asociado.</p>
+      <p>Al utilizar DishRoulette, aceptas las prácticas descritas en este documento. Si tienes alguna pregunta, puedes contactarnos en cualquier momento a través de los medios indicados en la sección de Contacto.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="policy-section" id="section-2">
+      <div class="section-header-inline">
+        <div class="section-icon icon-orange">📊</div>
+        <div>
+          <div class="section-num">Sección 2</div>
+          <h2 class="section-title-text">Información que recopilamos</h2>
+        </div>
+      </div>
+      <p>Recopilamos diferentes tipos de información para ofrecerte una experiencia personalizada y segura:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Datos recopilados</th>
+            <th>Finalidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cuenta</strong></td>
+            <td>Nombre, correo electrónico, contraseña (cifrada), foto de perfil (opcional)</td>
+            <td>Crear y gestionar tu cuenta</td>
+          </tr>
+          <tr>
+            <td><strong>Preferencias</strong></td>
+            <td>Alergias alimentarias, idioma preferido, preferencias de dieta</td>
+            <td>Personalizar el contenido mostrado</td>
+          </tr>
+          <tr>
+            <td><strong>Contenido</strong></td>
+            <td>Recetas subidas, fotos de platillos, ingredientes, comentarios, likes</td>
+            <td>Publicar y gestionar tu contenido en la comunidad</td>
+          </tr>
+          <tr>
+            <td><strong>Uso</strong></td>
+            <td>Pantallas visitadas, búsquedas realizadas, tiempo de uso, ruleta girada</td>
+            <td>Mejorar la experiencia y funcionalidades</td>
+          </tr>
+          <tr>
+            <td><strong>Dispositivo</strong></td>
+            <td>Modelo del dispositivo, sistema operativo, versión de la app, idioma</td>
+            <td>Compatibilidad técnica y soporte</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box">
+        <strong>Nota importante:</strong> No recopilamos información de pagos, datos bancarios ni información de tarjetas de crédito. DishRoulette es una aplicación completamente gratuita.
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="policy-section" id="section-3">
+      <div class="section-header-inline">
+        <div class="section-icon icon-green">🎯</div>
+        <div>
+          <div class="section-num">Sección 3</div>
+          <h2 class="section-title-text">Cómo usamos tu información</h2>
+        </div>
+      </div>
+      <p>Utilizamos tu información únicamente para los propósitos descritos a continuación:</p>
+      <ul class="policy-list">
+        <li>Proporcionar, mantener y mejorar las funcionalidades de DishRoulette, incluyendo la ruleta de platillos, búsqueda de recetas y funciones de comunidad.</li>
+        <li>Personalizar las recetas y sugerencias mostradas según tus alergias, preferencias culinarias e historial de uso.</li>
+        <li>Procesar y publicar el contenido que compartes (recetas, fotos, comentarios) en la comunidad.</li>
+        <li>Enviarte notificaciones relevantes sobre la app, como respuestas a tus recetas o actualizaciones importantes (puedes desactivarlas en cualquier momento).</li>
+        <li>Detectar, investigar y prevenir actividades fraudulentas o que violen nuestros Términos de Servicio.</li>
+        <li>Cumplir con obligaciones legales aplicables en México y otras jurisdicciones donde operamos.</li>
+        <li>Mejorar nuestros algoritmos de recomendación y la experiencia general de la app mediante análisis agregados y anónimos.</li>
+      </ul>
+      <div class="green-box">
+        <strong>Base legal:</strong> El tratamiento de tus datos se realiza con base en tu consentimiento explícito (otorgado al registrarte), la ejecución del contrato de servicio y nuestro interés legítimo en mejorar la plataforma.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="policy-section" id="section-4">
+      <div class="section-header-inline">
+        <div class="section-icon icon-blue">🤝</div>
+        <div>
+          <div class="section-num">Sección 4</div>
+          <h2 class="section-title-text">Compartir información con terceros</h2>
+        </div>
+      </div>
+      <p><strong>No vendemos, alquilamos ni compartimos tus datos personales con terceros para fines comerciales.</strong> Sin embargo, trabajamos con los siguientes proveedores de servicio de confianza:</p>
+      <ul class="policy-list">
+        <li><strong>Supabase</strong> – Base de datos y autenticación. Tus datos se almacenan en servidores seguros con cifrado en reposo.</li>
+        <li><strong>Google Analytics for Firebase</strong> – Análisis de uso anónimo y agregado para mejorar la app.</li>
+        <li><strong>Google Play / Apple App Store</strong> – Distribución de la aplicación.</li>
+        <li><strong>Unsplash</strong> – Imágenes de ejemplo utilizadas en el contenido demostrativo.</li>
+      </ul>
+      <p>Todos nuestros proveedores están sujetos a acuerdos de procesamiento de datos y están obligados a proteger tu información de acuerdo con estándares de seguridad equivalentes o superiores a los nuestros.</p>
+      <p>Podremos divulgar tu información si así lo exige la ley, una orden judicial u otra autoridad gubernamental competente.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="policy-section" id="section-5">
+      <div class="section-header-inline">
+        <div class="section-icon icon-purple">🔐</div>
+        <div>
+          <div class="section-num">Sección 5</div>
+          <h2 class="section-title-text">Almacenamiento y seguridad</h2>
+        </div>
+      </div>
+      <p>Tomamos la seguridad de tus datos muy en serio. Implementamos las siguientes medidas técnicas y organizativas:</p>
+      <ul class="policy-list">
+        <li>Cifrado de contraseñas mediante algoritmos seguros (bcrypt). Nunca almacenamos contraseñas en texto plano.</li>
+        <li>Comunicaciones cifradas mediante HTTPS/TLS en todas las transferencias de datos.</li>
+        <li>Acceso restringido a datos personales únicamente al personal autorizado del equipo DishRoulette.</li>
+        <li>Monitoreo continuo de seguridad en nuestra infraestructura de Supabase.</li>
+        <li>Almacenamiento en servidores con certificación SOC 2 Type II.</li>
+      </ul>
+      <p>Tus datos se almacenan mientras mantengas una cuenta activa en DishRoulette. Si eliminas tu cuenta, procederemos a eliminar o anonimizar tus datos personales en un plazo máximo de <strong>30 días</strong>, salvo que la ley exija una retención mayor.</p>
+      <div class="highlight-box">
+        <strong>Brecha de seguridad:</strong> En caso de detectar una brecha de seguridad que afecte tus datos, te notificaremos dentro de las 72 horas siguientes al descubrimiento, conforme a la normativa aplicable.
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="policy-section" id="section-6">
+      <div class="section-header-inline">
+        <div class="section-icon icon-teal">🍪</div>
+        <div>
+          <div class="section-num">Sección 6</div>
+          <h2 class="section-title-text">Cookies y tecnologías similares</h2>
+        </div>
+      </div>
+      <p>La aplicación móvil DishRoulette utiliza tecnologías de almacenamiento local para mejorar tu experiencia:</p>
+      <ul class="policy-list">
+        <li><strong>Hive (almacenamiento local):</strong> Utilizado para guardar preferencias de usuario, configuración de alergias e historial de recetas vistas de forma local en tu dispositivo.</li>
+        <li><strong>SharedPreferences:</strong> Almacena configuraciones básicas de la app como el idioma preferido y el estado de sesión.</li>
+        <li><strong>Caché de imágenes:</strong> Las imágenes de recetas se almacenan temporalmente en tu dispositivo para mejorar la velocidad de carga.</li>
+      </ul>
+      <p>Estos datos se almacenan exclusivamente en tu dispositivo y no se transmiten a servidores externos, a excepción de los datos de sesión necesarios para la autenticación.</p>
+      <p>Puedes limpiar estos datos en cualquier momento desde la configuración de tu dispositivo o desinstalando la aplicación.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="policy-section" id="section-7">
+      <div class="section-header-inline">
+        <div class="section-icon icon-yellow">⚖️</div>
+        <div>
+          <div class="section-num">Sección 7</div>
+          <h2 class="section-title-text">Tus derechos (ARCO)</h2>
+        </div>
+      </div>
+      <p>De conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y otras normativas aplicables, tienes los siguientes derechos:</p>
+
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="right-icon">👁️</div>
+          <div>
+            <div class="right-title">Acceso</div>
+            <div class="right-desc">Conocer qué datos personales tuyos tenemos y cómo los estamos usando.</div>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-icon">✏️</div>
+          <div>
+            <div class="right-title">Rectificación</div>
+            <div class="right-desc">Solicitar la corrección de tus datos si son inexactos o incompletos.</div>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-icon">🗑️</div>
+          <div>
+            <div class="right-title">Cancelación</div>
+            <div class="right-desc">Pedir la eliminación de tus datos personales de nuestros sistemas.</div>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-icon">🚫</div>
+          <div>
+            <div class="right-title">Oposición</div>
+            <div class="right-desc">Oponerte al tratamiento de tus datos para fines específicos.</div>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-icon">📦</div>
+          <div>
+            <div class="right-title">Portabilidad</div>
+            <div class="right-desc">Recibir tus datos en un formato estructurado y de uso común.</div>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-icon">⏸️</div>
+          <div>
+            <div class="right-title">Limitación</div>
+            <div class="right-desc">Solicitar la restricción del tratamiento en determinadas circunstancias.</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px;">Para ejercer cualquiera de estos derechos, contáctanos con el asunto "Derechos ARCO" a través del correo indicado en la sección de Contacto. Responderemos tu solicitud en un plazo máximo de <strong>20 días hábiles</strong>.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="policy-section" id="section-8">
+      <div class="section-header-inline">
+        <div class="section-icon icon-pink">👶</div>
+        <div>
+          <div class="section-num">Sección 8</div>
+          <h2 class="section-title-text">Menores de edad</h2>
+        </div>
+      </div>
+      <p>DishRoulette está dirigido a usuarios mayores de <strong>13 años</strong>. No recopilamos intencionalmente información personal de menores de 13 años sin el consentimiento verificable de sus padres o tutores legales.</p>
+      <p>Si eres padre, madre o tutor y tienes conocimiento de que tu hijo menor de 13 años nos ha proporcionado información personal, por favor contáctanos de inmediato para que podamos tomar las medidas necesarias para eliminar dicha información.</p>
+      <p>Los usuarios entre 13 y 18 años deben contar con el consentimiento de sus padres o tutores para registrarse y utilizar DishRoulette.</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="policy-section" id="section-9">
+      <div class="section-header-inline">
+        <div class="section-icon icon-orange">📝</div>
+        <div>
+          <div class="section-num">Sección 9</div>
+          <h2 class="section-title-text">Cambios a esta política</h2>
+        </div>
+      </div>
+      <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en nuestras prácticas, tecnologías o requisitos legales.</p>
+      <p>Cuando realicemos cambios significativos, te notificaremos mediante:</p>
+      <ul class="policy-list">
+        <li>Una notificación prominente dentro de la aplicación DishRoulette.</li>
+        <li>Un correo electrónico al email registrado en tu cuenta (para cambios materiales).</li>
+        <li>La actualización de la fecha "Última actualización" en la parte superior de este documento.</li>
+      </ul>
+      <p>Te recomendamos revisar esta política periódicamente. El uso continuado de la app después de la publicación de cambios constituye tu aceptación de dichos cambios.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="policy-section" id="section-10">
+      <div class="section-header-inline">
+        <div class="section-icon icon-green">📧</div>
+        <div>
+          <div class="section-num">Sección 10</div>
+          <h2 class="section-title-text">Contacto</h2>
+        </div>
+      </div>
+      <p>Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o el tratamiento de tus datos personales, puedes contactarnos a través de los siguientes medios:</p>
+      <ul class="policy-list">
+        <li><strong>Correo electrónico:</strong> privacidad@dishroulette.app</li>
+        <li><strong>Formulario de contacto:</strong> Disponible en la sección "Ayuda" dentro de la app.</li>
+        <li><strong>Tiempo de respuesta:</strong> Nos comprometemos a responder en un plazo máximo de 5 días hábiles.</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+      <h3>¿Tienes dudas sobre tu privacidad?</h3>
+      <p>Nuestro equipo está listo para ayudarte. Contáctanos y te responderemos en menos de 5 días hábiles.</p>
+      <a href="mailto:privacidad@dishroulette.app" class="btn-contact">📧 Contáctanos</a>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-bottom">
+      <div>
+        <div class="footer-brand-name">Dish<span class="acc">Roulette</span></div>
+        <p style="font-size:.85rem;">© 2025 DishRoulette. Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="index.html">Inicio</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
+  <script>
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condiciones del Servicio – DishRoulette</title>
+  <meta name="description" content="Condiciones del Servicio de DishRoulette. Conoce los términos y condiciones que rigen el uso de nuestra aplicación de recetas." />
+  <meta name="theme-color" content="#E85235" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:        #E85235;
+      --red-dark:   #C73E25;
+      --orange:     #F2A541;
+      --green:      #2F9E67;
+      --cream:      #FFF8F1;
+      --cream-mid:  #FEF0E3;
+      --text-dark:  #1A0F0A;
+      --text-mid:   #4A3728;
+      --text-muted: #8C7066;
+      --white:      #FFFFFF;
+      --shadow-sm:  0 2px 12px rgba(232,82,53,.12);
+      --shadow-md:  0 8px 32px rgba(232,82,53,.18);
+      --radius-sm:  12px;
+      --radius-md:  20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    a { color: var(--red); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--red-dark); }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      background: rgba(255,248,241,0.90);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232,82,53,.10);
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar-brand { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 800; text-decoration: none; color: var(--text-dark); }
+    .brand-roulette { color: var(--red); }
+    .navbar-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .btn-nav {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 22px; background: var(--red); color: var(--white);
+      border-radius: var(--radius-sm); font-weight: 700; font-size: .9rem;
+      transition: background .2s, transform .15s; box-shadow: 0 4px 14px rgba(232,82,53,.35);
+    }
+    .btn-nav:hover { background: var(--red-dark); transform: translateY(-1px); color: var(--white); }
+
+    /* ===== HERO ===== */
+    .page-hero {
+      padding: 120px 5% 60px;
+      background: linear-gradient(135deg, #1A0F0A 0%, #2D1810 60%, #1A0F0A 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,82,53,.12) 0%, transparent 65%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .page-hero-tag {
+      display: inline-block; background: rgba(255,255,255,.08); color: var(--orange);
+      border-radius: 100px; padding: 5px 16px;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px;
+    }
+    .page-hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--white); margin-bottom: 14px; }
+    .page-hero-desc  { font-size: 1.05rem; color: rgba(255,255,255,.65); max-width: 560px; margin: 0 auto 24px; line-height: 1.7; }
+    .page-hero-meta  { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .meta-item { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: rgba(255,255,255,.55); }
+
+    /* ===== LAYOUT ===== */
+    .content-wrapper { max-width: 860px; margin: 0 auto; padding: 60px 5% 80px; }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: var(--white); border-radius: var(--radius-md); padding: 32px;
+      border: 1px solid rgba(232,82,53,.10); margin-bottom: 48px; box-shadow: var(--shadow-sm);
+    }
+    .toc-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .toc-list li { display: flex; align-items: center; gap: 8px; }
+    .toc-list a { font-size: .92rem; color: var(--text-mid); font-weight: 500; transition: color .2s; }
+    .toc-list a:hover { color: var(--red); }
+    .toc-num { width: 22px; height: 22px; border-radius: 6px; background: rgba(232,82,53,.10); color: var(--red); font-size: .72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ===== SECTIONS ===== */
+    .policy-section {
+      margin-bottom: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(232,82,53,.08);
+    }
+    .policy-section:last-of-type { border-bottom: none; }
+    .section-header-inline { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .section-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .icon-red    { background: rgba(232,82,53,.10); }
+    .icon-orange { background: rgba(242,165,65,.10); }
+    .icon-green  { background: rgba(47,158,103,.10); }
+    .icon-blue   { background: rgba(59,130,246,.10); }
+    .icon-purple { background: rgba(139,92,246,.10); }
+    .icon-pink   { background: rgba(236,72,153,.10); }
+    .icon-teal   { background: rgba(20,184,166,.10); }
+    .icon-yellow { background: rgba(234,179,8,.10);  }
+    .icon-slate  { background: rgba(100,116,139,.10); }
+    .section-num  { font-size: .75rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .section-title-text { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); }
+
+    .policy-section p { font-size: .97rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 14px; }
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list { list-style: none; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .policy-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .97rem; color: var(--text-mid); line-height: 1.65; }
+    .policy-list li::before { content: '•'; color: var(--red); font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+
+    .policy-list.check li::before { content: '✓'; color: var(--green); font-size: .95rem; margin-top: 2px; }
+    .policy-list.cross li::before { content: '✗'; color: var(--red); font-size: .95rem; margin-top: 2px; }
+
+    .highlight-box {
+      background: rgba(232,82,53,.06); border-left: 4px solid var(--red);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px; margin: 18px 0; font-size: .95rem; color: var(--text-mid); line-height: 1.7;
+    }
+    .highlight-box strong { color: var(--text-dark); }
+    .orange-box {
+      background: rgba(242,165,65,.07); border-left: 4px solid var(--orange);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px; margin: 18px 0; font-size: .95rem; color: var(--text-mid); line-height: 1.7;
+    }
+    .green-box {
+      background: rgba(47,158,103,.06); border-left: 4px solid var(--green);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 20px; margin: 18px 0; font-size: .95rem; color: var(--text-mid); line-height: 1.7;
+    }
+
+    /* Dos columnas para contenido permitido/prohibido */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 18px 0; }
+    .col-card { background: var(--white); border-radius: var(--radius-sm); padding: 20px 24px; border: 1px solid rgba(0,0,0,.06); }
+    .col-card-title { font-size: .9rem; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+    /* ===== CONTACT CARD ===== */
+    .contact-card {
+      background: linear-gradient(135deg, var(--red) 0%, #C73E25 100%);
+      border-radius: var(--radius-md); padding: 36px 40px; text-align: center; margin-top: 48px;
+    }
+    .contact-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .contact-card p  { font-size: .95rem; color: rgba(255,255,255,.8); margin-bottom: 20px; }
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; background: var(--white); color: var(--red);
+      border-radius: var(--radius-sm); font-weight: 700; font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); color: var(--red-dark); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--text-dark); color: rgba(255,255,255,.7); padding: 40px 5%; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-bottom p { font-size: .85rem; }
+    .footer-brand-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .footer-brand-name .acc { color: var(--red); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: .85rem; color: rgba(255,255,255,.5); transition: color .2s; text-decoration: none; }
+    .footer-legal a:hover { color: var(--orange); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--red); color: var(--white); font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-md); cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .3s, transform .3s; border: none;
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--red-dark); }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .contact-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-icon" aria-hidden="true">🍽️</div>
+      Dish<span class="brand-roulette">Roulette</span>
+    </a>
+    <a href="index.html#download" class="btn-nav">🎲 Descargar gratis</a>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <header class="page-hero" aria-labelledby="page-title">
+    <div class="page-hero-tag">Información Legal</div>
+    <h1 class="page-hero-title" id="page-title">📜 Condiciones del Servicio</h1>
+    <p class="page-hero-desc">Lee los términos y condiciones que rigen el uso de DishRoulette. Al usar la app, aceptas estos términos.</p>
+    <div class="page-hero-meta">
+      <span class="meta-item">📅 Última actualización: 16 de julio de 2025</span>
+      <span class="meta-item">📋 Versión 1.0</span>
+      <span class="meta-item">🇲🇽 Ley Mexicana aplicable</span>
+    </div>
+  </header>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="content-wrapper" id="main-content">
+
+    <!-- Resumen rápido -->
+    <div class="highlight-box">
+      <strong>Antes de comenzar:</strong> Estos términos constituyen un acuerdo legal vinculante entre tú y DishRoulette. Por favor léelos con atención. Si no estás de acuerdo con alguna parte, te pedimos que no utilices la aplicación.
+    </div>
+
+    <!-- TOC -->
+    <nav class="toc" aria-label="Tabla de contenidos">
+      <div class="toc-title">📋 Contenido</div>
+      <ol class="toc-list">
+        <li><span class="toc-num">1</span><a href="#section-1">Aceptación de los términos</a></li>
+        <li><span class="toc-num">2</span><a href="#section-2">Descripción del servicio</a></li>
+        <li><span class="toc-num">3</span><a href="#section-3">Registro y cuenta de usuario</a></li>
+        <li><span class="toc-num">4</span><a href="#section-4">Uso aceptable y contenido</a></li>
+        <li><span class="toc-num">5</span><a href="#section-5">Propiedad intelectual</a></li>
+        <li><span class="toc-num">6</span><a href="#section-6">Contenido generado por el usuario</a></li>
+        <li><span class="toc-num">7</span><a href="#section-7">Limitación de responsabilidad</a></li>
+        <li><span class="toc-num">8</span><a href="#section-8">Disponibilidad del servicio</a></li>
+        <li><span class="toc-num">9</span><a href="#section-9">Modificaciones al servicio</a></li>
+        <li><span class="toc-num">10</span><a href="#section-10">Suspensión y terminación</a></li>
+        <li><span class="toc-num">11</span><a href="#section-11">Legislación aplicable</a></li>
+        <li><span class="toc-num">12</span><a href="#section-12">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <section class="policy-section" id="section-1">
+      <div class="section-header-inline">
+        <div class="section-icon icon-red">✅</div>
+        <div>
+          <div class="section-num">Sección 1</div>
+          <h2 class="section-title-text">Aceptación de los términos</h2>
+        </div>
+      </div>
+      <p>Al descargar, instalar, acceder o utilizar la aplicación DishRoulette ("la App", "el Servicio"), aceptas quedar vinculado por estas Condiciones del Servicio ("Términos") y nuestra <a href="privacy.html">Política de Privacidad</a>.</p>
+      <p>Si utilizas DishRoulette en nombre de una organización o empresa, declaras que tienes autoridad para aceptar estos Términos en nombre de dicha entidad.</p>
+      <p>Estos Términos son efectivos a partir de la fecha en que comienzas a usar la App. Si no estás de acuerdo con alguna parte de estos Términos, debes discontinuar el uso de DishRoulette.</p>
+      <div class="orange-box">
+        <strong>Nota para menores:</strong> Si tienes menos de 18 años, debes contar con el consentimiento de tus padres o tutores legales para usar DishRoulette. Los menores de 13 años no pueden usar la App bajo ninguna circunstancia.
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="policy-section" id="section-2">
+      <div class="section-header-inline">
+        <div class="section-icon icon-orange">🍽️</div>
+        <div>
+          <div class="section-num">Sección 2</div>
+          <h2 class="section-title-text">Descripción del servicio</h2>
+        </div>
+      </div>
+      <p>DishRoulette es una plataforma de recetas gastronómicas que ofrece, entre otras funcionalidades:</p>
+      <ul class="policy-list">
+        <li><strong>Ruleta de platillos:</strong> Sistema aleatorio que sugiere recetas basadas en tus preferencias y alergias configuradas.</li>
+        <li><strong>Exploración de recetas:</strong> Acceso a una biblioteca de recetas creadas por la comunidad con filtros por ingredientes, tiempo, dificultad y dieta.</li>
+        <li><strong>Comunidad gastronómica:</strong> Posibilidad de publicar, compartir y descubrir recetas de otros usuarios.</li>
+        <li><strong>Favoritos y colecciones:</strong> Organización personal de recetas guardadas.</li>
+        <li><strong>Filtros de alergias:</strong> Configuración de restricciones alimentarias para mostrar únicamente recetas seguras.</li>
+        <li><strong>Perfil de usuario:</strong> Cuenta personal para gestionar tu contenido e historial.</li>
+      </ul>
+      <p>DishRoulette se ofrece de manera <strong>completamente gratuita</strong>. Nos reservamos el derecho de introducir funciones premium opcionales en el futuro, las cuales siempre serán claramente identificadas.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="policy-section" id="section-3">
+      <div class="section-header-inline">
+        <div class="section-icon icon-green">👤</div>
+        <div>
+          <div class="section-num">Sección 3</div>
+          <h2 class="section-title-text">Registro y cuenta de usuario</h2>
+        </div>
+      </div>
+      <p>Para acceder a todas las funcionalidades de DishRoulette, deberás crear una cuenta de usuario. Al registrarte, te comprometes a:</p>
+      <ul class="policy-list check">
+        <li>Proporcionar información veraz, precisa y actualizada durante el registro.</li>
+        <li>Mantener la confidencialidad de tu contraseña y no compartirla con terceros.</li>
+        <li>Notificarnos de inmediato si sospechas de un acceso no autorizado a tu cuenta.</li>
+        <li>Ser el único responsable de todas las actividades realizadas desde tu cuenta.</li>
+        <li>Utilizar un único correo electrónico por cuenta (no se permiten cuentas duplicadas).</li>
+      </ul>
+      <p>DishRoulette se reserva el derecho de rechazar el registro, cancelar cuentas o eliminar contenido a su sola discreción, especialmente en casos de violación de estos Términos.</p>
+      <div class="green-box">
+        <strong>Seguridad de tu cuenta:</strong> Te recomendamos usar una contraseña única y segura para DishRoulette. Activa las notificaciones de seguridad en la configuración de tu perfil para estar al tanto de accesos desde dispositivos nuevos.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="policy-section" id="section-4">
+      <div class="section-header-inline">
+        <div class="section-icon icon-blue">📋</div>
+        <div>
+          <div class="section-num">Sección 4</div>
+          <h2 class="section-title-text">Uso aceptable y contenido</h2>
+        </div>
+      </div>
+      <p>Para mantener DishRoulette como un espacio gastronómico seguro, amable y de calidad para todos, establece las siguientes reglas de uso:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-card-title" style="color: var(--green);">✅ Está permitido</div>
+          <ul class="policy-list check">
+            <li>Publicar recetas originales o con atribución correcta.</li>
+            <li>Compartir fotos de tus platillos preparados.</li>
+            <li>Comentar de forma respetuosa y constructiva.</li>
+            <li>Dar y recibir likes en recetas.</li>
+            <li>Guardar recetas de otros usuarios en favoritos.</li>
+            <li>Adaptar y subir versiones propias de recetas clásicas.</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title" style="color: var(--red);">❌ Está prohibido</div>
+          <ul class="policy-list cross">
+            <li>Publicar contenido ofensivo, discriminatorio o de odio.</li>
+            <li>Usar la plataforma para spam o publicidad no autorizada.</li>
+            <li>Subir imágenes que no sean de comida o recetas.</li>
+            <li>Suplantar la identidad de otros usuarios o marcas.</li>
+            <li>Intentar hackear o comprometer la seguridad de la app.</li>
+            <li>Publicar contenido que infrinja derechos de autor.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>El incumplimiento de estas reglas puede resultar en la eliminación del contenido, suspensión temporal o cancelación permanente de tu cuenta.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="policy-section" id="section-5">
+      <div class="section-header-inline">
+        <div class="section-icon icon-purple">©️</div>
+        <div>
+          <div class="section-num">Sección 5</div>
+          <h2 class="section-title-text">Propiedad intelectual</h2>
+        </div>
+      </div>
+      <p>Todos los derechos de propiedad intelectual relacionados con DishRoulette, incluyendo pero no limitándose a: el diseño de la aplicación, código fuente, logotipos, marcas registradas, interfaz de usuario, textos originales, iconos y la funcionalidad de la ruleta de platillos, son propiedad exclusiva de DishRoulette y están protegidos por las leyes de propiedad intelectual aplicables.</p>
+      <p>Se te otorga una <strong>licencia personal, no exclusiva, no transferible y revocable</strong> para usar DishRoulette únicamente conforme a estos Términos. Esta licencia no te da derecho a:</p>
+      <ul class="policy-list">
+        <li>Copiar, modificar, distribuir o vender cualquier parte de la App o su contenido.</li>
+        <li>Realizar ingeniería inversa o descompilar el código fuente de la aplicación.</li>
+        <li>Utilizar el nombre, logotipo o marca DishRoulette sin autorización escrita previa.</li>
+        <li>Crear aplicaciones o servicios derivados basados en DishRoulette.</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>Recetas:</strong> Las recetas culinarias como tales (listas de ingredientes y procedimientos) generalmente no son protegibles por derechos de autor. Sin embargo, los textos originales, fotografías y presentaciones creativas sí lo son. Respeta siempre la autoría de los creadores de la comunidad.
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="policy-section" id="section-6">
+      <div class="section-header-inline">
+        <div class="section-icon icon-pink">📸</div>
+        <div>
+          <div class="section-num">Sección 6</div>
+          <h2 class="section-title-text">Contenido generado por el usuario</h2>
+        </div>
+      </div>
+      <p>Cuando publicas recetas, fotos, comentarios u otro contenido en DishRoulette ("Contenido de Usuario"), declaras y garantizas que:</p>
+      <ul class="policy-list">
+        <li>Eres el propietario del Contenido de Usuario o tienes los derechos necesarios para publicarlo.</li>
+        <li>El Contenido de Usuario no infringe los derechos de terceros (incluyendo derechos de autor, marcas, privacidad).</li>
+        <li>El Contenido de Usuario cumple con estas Condiciones del Servicio y las leyes aplicables.</li>
+      </ul>
+      <p>Al publicar Contenido de Usuario, nos otorgas una <strong>licencia mundial, no exclusiva, libre de regalías</strong> para usar, reproducir, modificar, distribuir y mostrar dicho contenido únicamente en el contexto de la operación y promoción de DishRoulette.</p>
+      <p>Conservas todos los derechos de propiedad intelectual sobre tu Contenido de Usuario. Puedes eliminar tu contenido en cualquier momento desde la app; sin embargo, podemos conservar copias de seguridad por un período razonable.</p>
+      <div class="orange-box">
+        <strong>Responsabilidad:</strong> DishRoulette no es responsable por el Contenido de Usuario publicado por terceros. Si encuentras contenido que consideras inapropiado o que viola estos Términos, por favor repórtalo a través de la función "Reportar" disponible en la app.
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="policy-section" id="section-7">
+      <div class="section-header-inline">
+        <div class="section-icon icon-yellow">⚠️</div>
+        <div>
+          <div class="section-num">Sección 7</div>
+          <h2 class="section-title-text">Limitación de responsabilidad</h2>
+        </div>
+      </div>
+      <p>DishRoulette proporciona el Servicio "tal como está" y "según disponibilidad", sin garantías de ningún tipo. En la máxima medida permitida por la ley:</p>
+      <ul class="policy-list">
+        <li>DishRoulette no garantiza que el Servicio sea ininterrumpido, libre de errores o completamente seguro.</li>
+        <li>No somos responsables por pérdidas o daños derivados del uso o la imposibilidad de uso de la App.</li>
+        <li>No garantizamos la precisión nutricional o la seguridad alérgica de las recetas publicadas por usuarios. <strong>Siempre verifica los ingredientes antes de consumir si tienes alergias.</strong></li>
+        <li>No somos responsables por el contenido publicado por terceros en nuestra plataforma.</li>
+        <li>No asumimos responsabilidad por daños indirectos, incidentales, especiales o consecuentes.</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>Importante sobre alergias:</strong> Aunque DishRoulette incluye filtros de alergias como funcionalidad de la app, la información sobre alérgenos en las recetas es proporcionada por los propios usuarios. DishRoulette no puede garantizar la exactitud de dicha información. Si tienes alergias alimentarias graves, verifica siempre los ingredientes de forma independiente.
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="policy-section" id="section-8">
+      <div class="section-header-inline">
+        <div class="section-icon icon-teal">🔧</div>
+        <div>
+          <div class="section-num">Sección 8</div>
+          <h2 class="section-title-text">Disponibilidad del servicio</h2>
+        </div>
+      </div>
+      <p>Nos esforzamos por mantener DishRoulette disponible las 24 horas del día, los 7 días de la semana. Sin embargo, podrían ocurrir períodos de inactividad por razones que incluyen:</p>
+      <ul class="policy-list">
+        <li><strong>Mantenimiento programado:</strong> Realizamos actualizaciones y mejoras periódicas. Cuando sea posible, notificaremos con anticipación dentro de la app.</li>
+        <li><strong>Eventos imprevistos:</strong> Fallos técnicos, interrupciones de proveedores externos o situaciones de fuerza mayor.</li>
+        <li><strong>Actualizaciones de seguridad:</strong> Podemos interrumpir el servicio temporalmente para aplicar parches de seguridad críticos sin previo aviso.</li>
+      </ul>
+      <p>DishRoulette no será responsable por las interrupciones del servicio ni por las pérdidas o daños que resulten de dichas interrupciones.</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="policy-section" id="section-9">
+      <div class="section-header-inline">
+        <div class="section-icon icon-blue">🔄</div>
+        <div>
+          <div class="section-num">Sección 9</div>
+          <h2 class="section-title-text">Modificaciones al servicio y a los términos</h2>
+        </div>
+      </div>
+      <p>DishRoulette se reserva el derecho de modificar, suspender o discontinuar cualquier aspecto del Servicio en cualquier momento, incluyendo la disponibilidad de características, funciones o contenido.</p>
+      <p>También podemos modificar estos Términos periódicamente. Cuando realicemos cambios significativos, te notificaremos a través de:</p>
+      <ul class="policy-list">
+        <li>Una notificación dentro de la aplicación que requerirá tu aceptación explícita.</li>
+        <li>Un correo electrónico al email registrado en tu cuenta para cambios materiales.</li>
+        <li>La actualización de la fecha de vigencia en este documento.</li>
+      </ul>
+      <p>El uso continuado de DishRoulette después de la publicación de los Términos revisados constituirá tu aceptación de dichos cambios. Si no estás de acuerdo con los nuevos Términos, debes dejar de usar el Servicio y puedes eliminar tu cuenta.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="policy-section" id="section-10">
+      <div class="section-header-inline">
+        <div class="section-icon icon-red">🚫</div>
+        <div>
+          <div class="section-num">Sección 10</div>
+          <h2 class="section-title-text">Suspensión y terminación</h2>
+        </div>
+      </div>
+      <p>DishRoulette puede, a su sola discreción, suspender o terminar tu acceso al Servicio, con o sin previo aviso, por cualquiera de las siguientes razones:</p>
+      <ul class="policy-list">
+        <li>Violación de estas Condiciones del Servicio o de nuestra Política de Privacidad.</li>
+        <li>Publicación de contenido que infrinja derechos de terceros o las leyes aplicables.</li>
+        <li>Comportamiento abusivo hacia otros miembros de la comunidad.</li>
+        <li>Intentos de comprometer la seguridad o integridad de la plataforma.</li>
+        <li>Inactividad prolongada de la cuenta (más de 24 meses sin uso).</li>
+      </ul>
+      <p>Si deseas <strong>eliminar tu cuenta</strong> voluntariamente, puedes hacerlo desde Perfil → Configuración → Eliminar cuenta dentro de la app. Procesaremos tu solicitud en un plazo máximo de 30 días y eliminaremos tus datos personales conforme a nuestra Política de Privacidad.</p>
+      <div class="green-box">
+        <strong>Apelaciones:</strong> Si consideras que la suspensión de tu cuenta fue injustificada, puedes apelar enviándonos un correo a soporte@dishroulette.app con el asunto "Apelación de cuenta". Revisaremos tu caso en un plazo de 10 días hábiles.
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="policy-section" id="section-11">
+      <div class="section-header-inline">
+        <div class="section-icon icon-slate">⚖️</div>
+        <div>
+          <div class="section-num">Sección 11</div>
+          <h2 class="section-title-text">Legislación aplicable y resolución de conflictos</h2>
+        </div>
+      </div>
+      <p>Estos Términos se rigen e interpretan de conformidad con las leyes de los <strong>Estados Unidos Mexicanos</strong>, sin dar efecto a ningún principio de conflicto de leyes.</p>
+      <p>Cualquier disputa que surja en relación con estos Términos o el uso de DishRoulette se resolverá preferentemente mediante:</p>
+      <ul class="policy-list">
+        <li><strong>Negociación directa:</strong> Las partes intentarán resolver cualquier disputa de buena fe mediante comunicación directa. Por favor contáctanos primero.</li>
+        <li><strong>Mediación:</strong> Si la negociación directa no fuera exitosa, las partes podrán acudir a mediación ante un centro de resolución alternativa de disputas.</li>
+        <li><strong>Jurisdicción:</strong> En caso de litigio formal, las partes se someten a la jurisdicción de los tribunales competentes de la Ciudad de México, México.</li>
+      </ul>
+      <p>Si alguna disposición de estos Términos se considera inválida o inaplicable, dicha disposición se modificará en la medida mínima necesaria para hacerla válida y aplicable, y el resto de los Términos permanecerá en pleno vigor.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="policy-section" id="section-12">
+      <div class="section-header-inline">
+        <div class="section-icon icon-green">📧</div>
+        <div>
+          <div class="section-num">Sección 12</div>
+          <h2 class="section-title-text">Contacto</h2>
+        </div>
+      </div>
+      <p>Si tienes preguntas, comentarios o solicitudes relacionadas con estas Condiciones del Servicio, puedes contactarnos a través de los siguientes medios:</p>
+      <ul class="policy-list">
+        <li><strong>Correo electrónico general:</strong> hola@dishroulette.app</li>
+        <li><strong>Soporte técnico:</strong> soporte@dishroulette.app</li>
+        <li><strong>Asuntos legales:</strong> legal@dishroulette.app</li>
+        <li><strong>Centro de ayuda:</strong> Sección "Ayuda" dentro de la app.</li>
+        <li><strong>Tiempo de respuesta:</strong> Nos comprometemos a responder en un plazo máximo de 5 días hábiles.</li>
+      </ul>
+      <p>Para asuntos relacionados con privacidad y datos personales, consulta nuestra <a href="privacy.html">Política de Privacidad</a> y usa el correo específico de privacidad: privacidad@dishroulette.app</p>
+    </section>
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+      <h3>¿Tienes alguna duda legal?</h3>
+      <p>Nuestro equipo está aquí para ayudarte con cualquier pregunta sobre los términos del servicio.</p>
+      <a href="mailto:legal@dishroulette.app" class="btn-contact">📧 Contáctanos</a>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-bottom">
+      <div>
+        <div class="footer-brand-name">Dish<span class="acc">Roulette</span></div>
+        <p style="font-size:.85rem;">© 2025 DishRoulette. Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="index.html">Inicio</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
+  <script>
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
